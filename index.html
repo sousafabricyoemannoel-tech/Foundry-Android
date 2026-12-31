@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111116">
+<link rel="icon" type="image/png" href="assets/foundry-mark.png">
+<meta name="description" content="FOUNDRY — Transforme intenção em construção.">
+<title>FOUNDRY — Personal Command System</title>
+<style>
+:root{--bg:#101014;--panel:#19191f;--panel2:#22232b;--line:#30313a;--text:#f3f1f5;--muted:#a3a1ac;--orange:#ff8a28;--purple:#8e63c8;--green:#68d49a;--danger:#ff6b6b;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}body{padding:0 0 calc(82px + var(--safe-bottom));overflow-x:hidden}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{max-width:920px;margin:auto;min-height:100vh}
+.top{position:sticky;top:0;z-index:5;padding:calc(var(--safe-top) + 24px) 18px 14px;background:rgba(16,16,20,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.brandline{display:flex;align-items:center;gap:12px}.brandmark{width:46px;height:46px;flex:0 0 46px;border-radius:13px;background:#21152e;border:1px solid #5d3c76;display:grid;place-items:center;overflow:hidden;box-shadow:0 5px 22px #0006}.brandmark img{width:100%;height:100%;object-fit:cover}.brand{font-weight:950;letter-spacing:4px;font-size:18px}.tagline{font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:3px}.topright{margin-left:auto;text-align:right}.eyebrow{font-size:10px;color:var(--orange);letter-spacing:1.8px;font-weight:800}.clock{font-size:12px;color:var(--muted);margin-top:4px}
+main{padding:22px 16px 28px}.welcome{padding:20px;border:1px solid #49334f;border-radius:20px;background:radial-gradient(circle at 90% 0,#492c4d 0,transparent 42%),linear-gradient(135deg,#211a29,#17171e);margin-bottom:18px}.welcome small{color:var(--orange);font-weight:800;letter-spacing:2px}.welcome h1{font-size:clamp(25px,6vw,36px);line-height:1.1;margin:10px 0}.welcome p{color:#c0bbc8;font-size:13px;line-height:1.6;margin:0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:24px 2px 12px}.section-head h2{font-size:16px;margin:0;letter-spacing:.4px}.section-head span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.metric,.panel,.module{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;min-width:0}.metric label{display:block;color:var(--muted);font-size:11px}.metric strong{display:block;font-size:25px;margin-top:7px}.metric em{font-style:normal;color:var(--orange);font-size:10px}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.module{display:flex;align-items:center;gap:12px;text-align:left;color:var(--text);min-height:86px;transition:.15s}.module:active{transform:scale(.98)}.module-icon{width:40px;height:40px;border-radius:12px;background:#30243b;color:var(--orange);display:grid;place-items:center;font-size:18px;font-weight:900}.module b{display:block;font-size:12px;letter-spacing:1px}.module small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.page-title{font-size:25px;margin:5px 0 6px}.page-sub{font-size:12px;color:var(--muted);margin:0 0 18px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 13px;border-radius:11px;font-size:12px;font-weight:750}.btn.primary{background:var(--orange);border-color:var(--orange);color:#1a1110}.btn.ghost{background:transparent}.field{width:100%;background:#111217;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;outline:none;margin:5px 0 10px}.field:focus{border-color:var(--orange)}textarea.field{min-height:85px;resize:vertical}.item{padding:13px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item strong{font-size:13px}.item p{font-size:11px;color:var(--muted);margin:5px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.item-actions{display:flex;gap:7px;margin-top:8px}.tiny{font-size:10px;padding:6px 9px}.empty{color:var(--muted);font-size:12px;padding:22px 8px;text-align:center}.pill{display:inline-block;border-radius:99px;background:#33263b;color:#e9b3ff;padding:4px 8px;font-size:9px;font-weight:800}
+.bottom{position:fixed;z-index:10;bottom:0;left:0;right:0;padding:8px 8px calc(8px + var(--safe-bottom));background:rgba(20,20,25,.97);backdrop-filter:blur(18px);border-top:1px solid var(--line)}.nav{max-width:920px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.nav button{border:0;background:transparent;color:var(--muted);padding:7px 2px;border-radius:10px;font-size:9px;font-weight:750}.nav button span{display:block;font-size:17px;margin-bottom:3px}.nav button.active{color:var(--orange);background:#302235}
+.toast{position:fixed;z-index:30;left:50%;bottom:calc(88px + var(--safe-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#2a2530;border:1px solid #61476b;color:white;padding:11px 15px;border-radius:12px;font-size:12px;transition:.2s;max-width:90vw}.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-back{position:fixed;inset:0;z-index:20;background:#000a;display:none;align-items:center;justify-content:center;padding:18px}.modal-back.show{display:flex}.modal{width:min(100%,480px);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}.modal h3{margin:0 0 12px}.muted{color:var(--muted)}
+@media(min-width:680px){main{padding:28px}.grid{grid-template-columns:repeat(4,1fr)}.module-grid{grid-template-columns:repeat(3,1fr)}.bottom{padding-left:20px;padding-right:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brandline">
+  <div class="brandmark"><img src="assets/foundry-mark.png" alt="Símbolo FOUNDRY"></div>
+  <div><div class="brand">FOUNDRY</div><div class="tagline">PERSONAL COMMAND SYSTEM</div></div>
+  <div class="topright"><div class="eyebrow">SYSTEM ONLINE</div><div class="clock" id="clock">--:--</div></div>
+ </div>
+</header>
+<main id="view" aria-live="polite"></main>
+</div>
+<footer class="bottom"><nav class="nav" id="nav">
+<button data-page="command" class="active"><span>⌂</span>COMMAND</button>
+<button data-page="operations"><span>▤</span>OPERATIONS</button>
+<button data-page="blueprint"><span>◇</span>BLUEPRINT</button>
+<button data-page="analytics"><span>▥</span>ANALYTICS</button>
+<button data-page="resources"><span>◈</span>RESOURCES</button>
+</nav></footer>
+<div class="toast" id="toast"></div>
+<div class="modal-back" id="modal"><div class="modal"><div id="modalContent"></div><div class="actions"><button class="btn ghost" id="modalCancel">Cancelar</button><button class="btn primary" id="modalSave">Salvar</button></div></div></div>
+<script>
+(()=>{
+'use strict';
+const STORAGE='foundry-web-v1';
+const emptyData=()=>({projects:[],tasks:[],ideas:[],transactions:[]});
+let data;
+try{data=JSON.parse(localStorage.getItem(STORAGE))||emptyData()}catch{data=emptyData()}
+for(const k of Object.keys(emptyData()))if(!Array.isArray(data[k]))data[k]=[];
+const save=()=>{try{localStorage.setItem(STORAGE,JSON.stringify(data));}catch(e){notify('Não foi possível salvar: armazenamento indisponível.')}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+let page='command',toastTimer;
+function notify(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2300)}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function head(title,sub){return `<h1 class="page-title">${title}</h1><p class="page-sub">${sub}</p>`}
+function list(items,type){if(!items.length)return '<div class="empty">Nada registrado por aqui ainda.</div>';return items.map(x=>`<div class="item"><strong>${esc(x.name||x.description||'Sem título')}</strong>${x.note?`<p>${esc(x.note)}</p>`:''}${x.amount!==undefined?`<p>${money(x.amount)} · ${esc(x.kind||'')}</p>`:''}${x.done?'<span class="pill">CONCLUÍDA</span>':''}<div class="item-actions">${type==='tasks'&&!x.done?`<button class="btn tiny" data-done="${x.id}">Concluir</button>`:''}<button class="btn tiny ghost" data-delete="${type}:${x.id}">Excluir</button></div></div>`).join('')}
+function command(){const done=data.tasks.filter(x=>x.done).length;const balance=data.transactions.reduce((a,x)=>a+(x.kind==='Entrada'?Number(x.amount):-Number(x.amount)),0);return `<section class="welcome"><small>PERSONAL COMMAND SYSTEM</small><h1>Transforme intenção<br>em construção.</h1><p>Seu centro de comando pessoal. Organize projetos, transforme ideias em operações e acompanhe sua evolução.</p></section><div class="section-head"><h2>VISÃO GERAL</h2><span>SEU SISTEMA</span></div><div class="grid"><div class="metric"><label>PROJETOS ATIVOS</label><strong>${data.projects.length}</strong><em>EM CONSTRUÇÃO</em></div><div class="metric"><label>TAREFAS CONCLUÍDAS</label><strong>${done}</strong><em>PROGRESSO</em></div><div class="metric"><label>IDEIAS REGISTRADAS</label><strong>${data.ideas.length}</strong><em>BLUEPRINT</em></div><div class="metric"><label>SALDO REGISTRADO</label><strong style="font-size:19px">${money(balance)}</strong><em>RESOURCES</em></div></div><div class="section-head"><h2>MÓDULOS</h2><span>ACESSO RÁPIDO</span></div><div class="module-grid">${[['operations','▤','OPERATIONS','Projetos e tarefas'],['blueprint','◇','BLUEPRINT','Banco de ideias'],['analytics','▥','ANALYTICS','Métricas e relatórios'],['resources','◈','RESOURCES','Controle financeiro']].map(a=>`<button class="module" data-go="${a[0]}"><span class="module-icon">${a[1]}</span><span><b>${a[2]}</b><small>${a[3]}</small></span></button>`).join('')}</div>`}
+function operations(){return `${head('OPERATIONS','Transforme objetivos em entregas concretas.')}<div class="panel"><b>NOVO PROJETO</b><input class="field" id="projectName" placeholder="Nome do projeto"><textarea class="field" id="projectNote" placeholder="Objetivo, escopo ou observações"></textarea><button class="btn primary" data-action="project">Criar projeto</button></div><div class="section-head"><h2>PROJETOS</h2><span>${data.projects.length} REGISTRADOS</span></div><div class="panel">${list(data.projects,'projects')}</div><div class="section-head"><h2>TAREFAS</h2><span>${data.tasks.filter(x=>!x.done).length} PENDENTES</span></div><div class="panel"><input class="field" id="taskName" placeholder="O que precisa ser feito?"><button class="btn primary" data-action="task">Adicionar tarefa</button><div style="margin-top:10px">${list(data.tasks,'tasks')}</div></div>`}
+function blueprint(){return `${head('BLUEPRINT','Capture ideias antes que elas desapareçam.')}<div class="panel"><b>NOVA IDEIA</b><input class="field" id="ideaName" placeholder="Título da ideia"><textarea class="field" id="ideaNote" placeholder="Descreva a ideia, hipótese ou oportunidade"></textarea><button class="btn primary" data-action="idea">Guardar ideia</button></div><div class="section-head"><h2>REPOSITÓRIO DE IDEIAS</h2><span>${data.ideas.length} IDEIAS</span></div><div class="panel">${list(data.ideas,'ideas')}</div>`}
+function resources(){const balance=data.transactions.reduce((a,x)=>a+(x.kind==='Entrada'?Number(x.amount):-Number(x.amount)),0);return `${head('RESOURCES','Acompanhe entradas, saídas e recursos.')}<div class="metric" style="margin-bottom:12px"><label>SALDO LÍQUIDO REGISTRADO</label><strong>${money(balance)}</strong></div><div class="panel"><b>NOVA MOVIMENTAÇÃO</b><input class="field" id="txName" placeholder="Descrição"><input class="field" id="txAmount" type="number" min="0" step="0.01" placeholder="Valor em R$"><select class="field" id="txKind"><option>Entrada</option><option>Saída</option></select><button class="btn primary" data-action="transaction">Registrar movimentação</button></div><div class="section-head"><h2>HISTÓRICO</h2><span>${data.transactions.length} MOVIMENTAÇÕES</span></div><div class="panel">${list(data.transactions,'transactions')}</div>`}
+function analytics(){const done=data.tasks.filter(x=>x.done).length,total=data.tasks.length;const incoming=data.transactions.filter(x=>x.kind==='Entrada').reduce((a,x)=>a+Number(x.amount),0);const outgoing=data.transactions.filter(x=>x.kind==='Saída').reduce((a,x)=>a+Number(x.amount),0);return `${head('ANALYTICS','Indicadores para entender sua execução.')}<div class="grid"><div class="metric"><label>PROJETOS</label><strong>${data.projects.length}</strong></div><div class="metric"><label>IDEIAS</label><strong>${data.ideas.length}</strong></div><div class="metric"><label>TAREFAS CONCLUÍDAS</label><strong>${done}</strong><em>DE ${total} TAREFAS</em></div><div class="metric"><label>CONCLUSÃO</label><strong>${total?Math.round(done/total*100):0}%</strong></div></div><div class="section-head"><h2>FINANCEIRO</h2></div><div class="panel"><div class="item"><strong>Entradas</strong><p>${money(incoming)}</p></div><div class="item"><strong>Saídas</strong><p>${money(outgoing)}</p></div><div class="item"><strong>Resultado</strong><p>${money(incoming-outgoing)}</p></div></div><div class="actions"><button class="btn" data-action="export">Exportar backup JSON</button><button class="btn ghost" data-action="import">Importar backup JSON</button></div>`}
+const pages={command,operations,blueprint,analytics,resources};
+function render(){ $('#view').innerHTML=pages[page]();$('#nav').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.page===page)); }
+function add(type,name,note='',extra={}){if(!name.trim()){notify('Preencha o nome primeiro.');return}data[type].unshift({id:id(),name:name.trim(),note:note.trim(),createdAt:new Date().toISOString(),...extra});save();render();notify('Registro salvo.')}
+document.addEventListener('click',e=>{
+ const go=e.target.closest('[data-go],[data-page]');if(go){page=go.dataset.go||go.dataset.page;render();return}
+ const act=e.target.closest('[data-action]');if(act){const a=act.dataset.action;
+ if(a==='project')add('projects',$('#projectName').value,$('#projectNote').value);
+ if(a==='task')add('tasks',$('#taskName').value);
+ if(a==='idea')add('ideas',$('#ideaName').value,$('#ideaNote').value);
+ if(a==='transaction'){const name=$('#txName').value,amount=Number($('#txAmount').value);if(!name.trim()||!Number.isFinite(amount)||amount<=0){notify('Informe descrição e valor válido.');return}add('transactions',name,'',{amount,kind:$('#txKind').value})}
+ if(a==='export'){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='foundry-backup.json';link.click();URL.revokeObjectURL(url)}
+ if(a==='import'){const input=document.createElement('input');input.type='file';input.accept='application/json';input.onchange=()=>{const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);for(const k of Object.keys(emptyData()))if(!Array.isArray(d[k]))throw Error();data=d;save();render();notify('Backup importado.')}catch{notify('Arquivo de backup inválido.')}};r.readAsText(f)};input.click()}
+ return}
+ const done=e.target.closest('[data-done]');if(done){const t=data.tasks.find(x=>x.id===done.dataset.done);if(t)t.done=true;save();render();notify('Tarefa concluída.');return}
+ const del=e.target.closest('[data-delete]');if(del){const [type,key]=del.dataset.delete.split(':');if(confirm('Excluir este registro?')){data[type]=data[type].filter(x=>x.id!==key);save();render();notify('Registro excluído.')}} 
+});
+function tick(){const d=new Date();$('#clock').textContent=d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'})+' · '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
+tick();setInterval(tick,30000);render();
+})();
+</script>
+</body>
+</html>
