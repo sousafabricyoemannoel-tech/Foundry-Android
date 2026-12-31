@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "FOUNDRY — Personal Command System",
+  "short_name": "FOUNDRY",
+  "description": "Central pessoal de comando e gestão de projetos.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#101315",
+  "theme_color": "#171a1d",
+  "icons": [
+    {
+      "src": "./icons/foundry.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
